@@ -1,11 +1,28 @@
 import unittest
+import tempfile
 from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import URLError
 from xml.etree import ElementTree as ET
 
-from generate_profile import parse_calendar, render_mission
+from generate_profile import main, parse_calendar, render_mission
 
 
 class ProfileChecks(unittest.TestCase):
+    def test_refresh_failure_preserves_existing_graphics(self):
+        for response in (URLError('GitHub unavailable'), '<html>Unexpected login page</html>'):
+            with self.subTest(response=response), tempfile.TemporaryDirectory() as directory:
+                assets = Path(directory)
+                existing = assets / 'contributions.svg'
+                existing.write_bytes(b'<svg>last good calendar</svg>')
+                failure = {'side_effect': response} if isinstance(response, Exception) else {'return_value': response}
+                with patch('generate_profile.ASSETS', assets), patch('generate_profile.fetch', **failure):
+                    with self.assertRaises((URLError, ValueError)):
+                        main()
+                self.assertEqual(existing.read_bytes(), b'<svg>last good calendar</svg>')
+                self.assertEqual([file.name for file in assets.iterdir()], ['contributions.svg'])
+
     def test_calendar_order_and_real_levels(self):
         source = '<h2>12 contributions in the last year</h2><td data-date="2026-01-02" data-level="4"></td><td data-date="2026-01-01" data-level="0"></td>'
         days, total = parse_calendar(source)

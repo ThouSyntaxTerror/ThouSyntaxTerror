@@ -1,0 +1,9 @@
+# Maintaining the profile
+
+Run `python scripts/test_profile.py` and `python scripts/generate_profile.py` with Python 3.12. No packages or personal access tokens are required. The generator reads only GitHub's public profile API and public contribution calendar. All private project summaries are curated; the workflow never reads private repositories.
+
+GitHub Actions refreshes assets daily at 03:17 UTC and can be run manually. Enable Actions and allow the workflow's declared contents-write permission if repository policy blocks its commit. Public repository scheduled workflows may be disabled after 60 days of inactivity; re-enable the workflow if necessary. Failed requests or invalid calendar data fail before asset writes, preserving the previous graphics.
+
+The public calendar reports contribution intensity levels and a total; it does not reveal private contribution content. The animation targets up to 18 recent active days in a 24-second loop, retaining the actual calendar. It is an animation, not a playable game. A reduced-motion picture source and a static-calendar link are in the README.
+
+Edit `README.md` for prose, and `PROJECTS` in `scripts/generate_profile.py` for matching card copy. Generated assets are checked in so the profile works without a third-party image service. Private repositories remain private; summaries deliberately omit operational records, employee/customer information, source files, internal URLs and credentials.

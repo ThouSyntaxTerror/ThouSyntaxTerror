@@ -1,5 +1,5 @@
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
 from generate_profile import parse_calendar, render_mission
@@ -28,8 +28,33 @@ class ProfileChecks(unittest.TestCase):
     def test_footer_clears_rocket_exhaust(self):
         svg = ET.fromstring(render_mission([(date(2026, 11, 28), 4)], 1))
         footer = next(t for t in svg.iter('{http://www.w3.org/2000/svg}text') if t.text == '1 contributions in the last year')
-        bottom_rocket_tip = 151 + 6 * 23 + 6 + 36 + 26
+        bottom_rocket_tip = 181 + 6 * 22 + 36 + 27
         self.assertGreaterEqual(float(footer.get('y')), bottom_rocket_tip + 20)
+
+    def test_sweep_targets_are_real_and_effects_are_synchronised(self):
+        source = [(date(2026, 1, day), day % 5) for day in range(1, 30)]
+        svg = ET.fromstring(render_mission(source, 40))
+        ns = '{http://www.w3.org/2000/svg}'
+        targets = [g for g in svg.iter(ns+'g') if g.get('data-hit-date')]
+        self.assertEqual(len(targets), 18)
+        active = {d.isoformat() for d, level in source if level}
+        self.assertTrue({g.get('data-hit-date') for g in targets} <= active)
+        for animation in svg.iter():
+            if animation.get('keyTimes'):
+                times = list(map(float, animation.get('keyTimes').split(';')))
+                self.assertEqual(times, sorted(times))
+                self.assertEqual((times[0], times[-1]), (0, 1))
+        static = render_mission(source, 40, False)
+        self.assertNotIn('<animate', static)
+
+    def test_full_year_timing_stays_inside_loop(self):
+        days = [(date(2026, 1, 1)+timedelta(days=i), 4) for i in range(365)]
+        svg = ET.fromstring(render_mission(days, 365))
+        for animation in svg.iter():
+            if animation.get('keyTimes'):
+                times = list(map(float, animation.get('keyTimes').split(';')))
+                self.assertEqual(times, sorted(times))
+                self.assertTrue(all(0 <= t <= 1 for t in times))
 
 
 if __name__ == '__main__':

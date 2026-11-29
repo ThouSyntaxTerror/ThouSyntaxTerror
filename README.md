@@ -11,18 +11,17 @@
 
 <br />
 
-## ▍ about
+## Behind the builds
 
-I like understanding how the pieces fit: the data, the backend, and the interface someone actually uses.
+**Code is the starting point. Understanding the system is the interesting part.**
 
-Mostly **Python** and **TypeScript**. Building has taught me to structure APIs, model relational data, work with local LLMs, and evaluate results beyond a convincing demo. I've worked with vector search, retrieval pipelines, geospatial data, and sequence models; I care about knowing where a system's output stops being reliable.
+I work mainly in **Python and TypeScript**, moving between application development and data-heavy problems. Along the way, I've learned to design APIs, structure databases, connect local models to useful context, and make sense of noisy spatial data.
 
-```txt
-▸ backend     API design · relational modelling · document processing
-▸ ai / data   local inference · embeddings · retrieval · model evaluation
-▸ geospatial  spatial data processing · map interfaces · route reconstruction
-▸ workflow    Git · automated checks · deployment · debugging
-```
+The habits I keep coming back to:
+
+- **Follow the data.** Understand where it comes from, how it changes, and what the output can support.
+- **Look past the demo.** Check failure cases, measure results, and make uncertainty visible.
+- **Finish the connection.** Bring the model, API, storage, and interface together into something usable.
 
 <br />
 
@@ -58,11 +57,11 @@ GIT · VERCEL · PYTEST · VITEST
 
 <br />
 
-## ▍ contributions
+## Asteroid sweep
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contributions-static.svg" />
-  <img src="./assets/contributions.svg" width="100%" alt="Rocket animation over my real contribution calendar. Brighter red cells indicate more activity." />
+  <img src="./assets/contributions.svg" width="100%" alt="Asteroid Sweep: a rocket follows a flight path through my real contribution calendar, firing at activity cells that break into fragments. Brightness shows contribution intensity." />
 </picture>
 
 <sub>Updated daily from GitHub. [Static version](assets/contributions-static.svg).</sub>

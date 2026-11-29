@@ -68,37 +68,67 @@ def render_hero():
 def render_mission(days, total, animated=True):
     start = days[0][0] - timedelta(days=(days[0][0].weekday()+1)%7)
     colors = ['#191919', '#542020', '#8e2929', '#c33a3a', RED]
-    b = text(36, 66, '$ mission --contributions', 16, RED, 600)
-    b += text(36, 98, 'CONTRIBUTION PATROL', 23, TEXT, 600)
-    b += text(36, 123, 'source: github / mode: asteroid patrol', 12, MUTED)
-    active = []
-    for day,level in days:
+    cells = []
+    for day, level in days:
         offset = (day-start).days
-        x,y = 57+offset//7*17, 151+offset%7*23
-        b += f'<rect x="{x}" y="{y}" width="12" height="12" rx="0" fill="{colors[level]}"><title>{day.isoformat()}: contribution intensity {level}/4</title></rect>'
-        if level:
-            active.append((x+6,y+6))
-            b += f'<path d="M{x+3} {y+1}l7 1 3 6-5 5-7-3-2-5Z" fill="{colors[level]}" stroke="#ff8585" stroke-opacity=".3"/>'
-    # shortcut: cap the flight at 18 targets to keep the SVG small; raise for a longer animation.
-    targets = active[-18:]
+        cells.append((day, level, 63+offset//7*17, 181+offset%7*22))
+    active = [cell for cell in cells if cell[1]]
+    # shortcut: sample 18 actual active days across the year; raise for a longer sweep.
+    count = min(18, len(active))
+    targets = [active[round(i*(len(active)-1)/(count-1))] for i in range(count)] if count > 1 else active
+    arrival = {}
+    flight = ''
+    if targets:
+        points = [(targets[0][2]-35, targets[0][3]+36)] + [(x, y+36) for _,_,x,y in targets] + [(targets[-1][2]+35, targets[-1][3]+36)]
+        lengths = [math.dist(a,b) for a,b in zip(points,points[1:])]
+        distance = sum(lengths)
+        arrival = {cell[0]: sum(lengths[:i+1])/distance for i,cell in enumerate(targets)}
+        flight = 'M'+' L'.join(f'{x} {y}' for x,y in points)
+
+    b = text(36, 63, 'FLIGHT RECORDER / 01', 11, RED, 600, 'letter-spacing="2"')
+    b += text(36, 104, 'ASTEROID SWEEP', 32, TEXT, 700)
+    b += text(37, 132, 'One year of building. One flight through the debris.', 12, MUTED)
+    b += text(765, 66, 'DAILY SYNC / GITHUB', 11, MUTED)
+    b += text(765, 92, f'{len(active):03d} ACTIVE DAYS', 15, RED, 600)
+    b += text(765, 115, f'{count:02d} SWEEP TARGETS', 11, MUTED)
+    b += '<path d="M36 169V155H52M948 155H964V169M36 377V393H52M948 393H964V377" fill="none" stroke="#8e2929"/>'
+    for row, label in enumerate('SMTWTFS'):
+        b += text(39, 185+row*22, label, 8, '#666666')
+    for day,level,x,y in cells:
+        if day.day == 1:
+            b += text(x-6, 163, day.strftime('%b').upper(), 9, MUTED)
+        b += f'<rect x="{x-6}" y="{y-6}" width="12" height="12" fill="#161616"><title>{day.isoformat()}: contribution intensity {level}/4</title></rect>'
+        if not level:
+            continue
+        at = arrival.get(day)
+        hit = animated and at is not None
+        b += f'<g'+(f' data-hit-date="{day.isoformat()}"' if hit else '')+'>'
+        if hit:
+            b += f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{at:.6f};{min(.999999,at+.001):.6f};1" dur="22s" repeatCount="indefinite"/>'
+        b += f'<path d="M{x-3} {y-6}l7 1 3 6-5 5-7-3-2-5Z" fill="{colors[level]}" stroke="#ff8585" stroke-opacity=".4"/></g>'
+
     if animated and targets:
-        path = 'M25 315 ' + ' '.join(f'L{x} {y+36}' for x,y in targets) + ' L970 315'
-        b += f'<g><animateMotion dur="24s" repeatCount="indefinite" path="{path}" calcMode="linear"/><path d="M-6 15L0 26L6 15" fill="{SHOT}"><animate attributeName="opacity" values="1;.35;1" dur=".25s" repeatCount="indefinite"/></path><path d="M0-13L7 0V15H-7V0Z" fill="#ececec"/><path d="M-5 3L-12 16L-5 12M5 3L12 16L5 12" fill="{RED}"/><circle cy="0" r="3" fill="#271010"/></g>'
-        for i,(x,y) in enumerate(targets):
-            # Distance along the same piecewise-linear flight gives the actual arrival time.
-            pts=[(25,315)]+[(a,b+36) for a,b in targets]+[(970,315)]
-            lengths=[math.dist(a,b) for a,b in zip(pts,pts[1:])]
-            at=sum(lengths[:i+1])/sum(lengths)
-            t0=max(0,at-.004); t1=min(.999,at+.008); t2=min(.9999,at+.02)
-            b += f'<path d="M{x} {y+23}V{y+4}" stroke="{SHOT}" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{t0:.5f};{at:.5f};{t1:.5f};1" dur="24s" repeatCount="indefinite"/></path>'
-            b += f'<circle cx="{x}" cy="{y}" r="10" fill="none" stroke="{SHOT}" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{t0:.5f};{at:.5f};{t2:.5f};1" dur="24s" repeatCount="indefinite"/></circle>'
-    b += text(36, 385, f'{total:,} contributions in the last year', 14, TEXT, 600)
-    b += text(36, 410, f'{days[0][0]:%d %b %Y} — {days[-1][0]:%d %b %Y} / public GitHub calendar', 11, MUTED, 400, 'class="mono"')
-    b += text(730, 385, 'LESS', 10, MUTED, 400, 'class="mono"')
+        b += f'<path d="{flight}" fill="none" stroke="#592323" stroke-width="1" stroke-dasharray="2 7"/>'
+        ship = f'<path d="M0-13L4-5L4 4L12 15L3 12V17H-3V12L-12 15L-4 4V-5Z" fill="{TEXT}"/><path d="M-3 15L0 27L3 15" fill="{RED}"><animate attributeName="opacity" values="1;.35;1" dur=".3s" repeatCount="indefinite"/></path><path d="M0-4L2 3H-2Z" fill="{RED}"/>'
+        b += f'<g><animateMotion path="{flight}" dur="22s" repeatCount="indefinite" calcMode="linear"/>{ship}</g>'
+        for i,(day,level,x,y) in enumerate(targets):
+            at = arrival[day]
+            pre, after = at-.004, min(.999999, at+.028)
+            times = f'0;{pre:.6f};{at:.6f};{after:.6f};1'
+            b += f'<path d="M{x} {y+23}V{y+2}" stroke="{SHOT}" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{times}" dur="22s" repeatCount="indefinite"/></path>'
+            b += f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{times}" dur="22s" repeatCount="indefinite"/>'
+            b += f'<path d="M{x-13} {y}h6M{x+7} {y}h6M{x} {y-13}v6M{x} {y+7}v6" stroke="{SHOT}"/>'
+            for dx,dy in [(-16,-15),(17,-12),(-14,16),(15,18)]:
+                b += f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;{dx} {dy};{dx} {dy}" keyTimes="0;{at:.6f};{after:.6f};1" dur="22s" repeatCount="indefinite"/><path d="M{x-2} {y-2}l4 1-1 4-3-1Z" fill="{SHOT}"/></g>'
+            b += '</g>'
+            b += f'<text x="57" y="418" fill="{RED}" font-size="11" opacity="0">HIT {i+1:02d}/{count:02d} / {day.isoformat()}<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{times}" dur="22s" repeatCount="indefinite"/></text>'
+    b += text(36, 450, f'{total:,} contributions in the last year', 14, TEXT, 600)
+    b += text(36, 478, f'{days[0][0]:%d %b %Y} — {days[-1][0]:%d %b %Y} / contribution intensity', 10, MUTED)
+    b += text(730, 450, 'LESS', 10, MUTED)
     for i,c in enumerate(colors):
-        b += f'<rect x="{770+i*22}" y="374" width="14" height="14" rx="0" fill="{c}"/>'
-    b += text(889, 385, 'MORE', 10, MUTED, 400, 'class="mono"')
-    return panel(b, 440, f'{total} contributions in the last year. '+('Animated rocket patrol. ' if animated else 'Static calendar. ')+'Each asteroid shows an actual contribution day; brightness indicates activity intensity.')
+        b += f'<rect x="{770+i*22}" y="439" width="14" height="14" fill="{c}"/>'
+    b += text(889, 450, 'MORE', 10, MUTED)
+    return panel(b, 500, f'{total} contributions in the last year. '+('Animated asteroid sweep with rocket shots and fragments. ' if animated else 'Static activity archive. ')+'Every cell is a real contribution day; brightness indicates activity intensity. The flight samples up to 18 active days.')
 
 
 def fetch(url):

@@ -34,6 +34,13 @@ class ProfileChecks(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 parse_calendar(source)
 
+    def test_duplicate_and_impossible_dates_are_rejected(self):
+        header = '<h2>12 contributions in the last year</h2>'
+        cell = '<td data-date="2026-01-01" data-level="1"></td>'
+        for calendar in (cell + cell, '<td data-date="2026-02-30" data-level="1"></td>'):
+            with self.subTest(calendar=calendar), self.assertRaises(ValueError):
+                parse_calendar(header + calendar)
+
     def test_empty_and_active_calendars_render(self):
         for days in ([(date(2026, 1, 1), 0)], [(date(2026, 1, 1), 4)]):
             for animated in (False, True):

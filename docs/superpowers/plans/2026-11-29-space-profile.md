@@ -21,13 +21,17 @@
 - Motion must have a static alternative and text equivalents.
 
 ## Task 1 — Generator and graphics
-- [ ] Write failing parser/renderer checks for empty, malformed and populated calendars.
-- [ ] Implement scripts/generate_profile.py with parse_calendar(html) and render_mission(days, total, animated=True).
-- [ ] Generate hero, project cards, public signal metrics and static/animated contribution panels.
-- [ ] Run the focused checks and inspect rendered assets.
+- [x] Write failing parser/renderer checks for empty, malformed and populated calendars.
+- [x] Implement scripts/generate_profile.py with parse_calendar(html) and render_mission(days, total, animated=True).
+- [x] Generate hero, project cards, public signal metrics and static/animated contribution panels.
+- [x] Run the focused checks and inspect rendered assets.
 
 ## Task 2 — README and refresh workflow
-- [ ] Create README.md with the approved introduction, real stacks and private-project labels.
-- [ ] Add a daily/manual workflow and generator maintenance notes.
-- [ ] Check every local image reference, XML document and workflow syntax.
-- [ ] Render a preview and provide the result for final publishing approval.
+- [x] Create README.md with the approved introduction, real stacks and private-project labels.
+- [x] Add a daily/manual workflow and generator maintenance notes.
+- [x] Check every local image reference, XML document and workflow syntax.
+- [x] Render a preview and publish the approved profile and verify the first workflow run.
+
+## Execution result
+
+Published approved design to main. Four generator checks pass. Desktop SVG preview inspected; mobile preview has no horizontal overflow. Fresh review found rocket exhaust could overlap the legend; a failing clearance check reproduced it, the footer was moved down, and all four checks passed. GitHub rendered README and local image URLs verified. First refresh workflow run 46264309282 completed successfully. No private project source or operational records were published.

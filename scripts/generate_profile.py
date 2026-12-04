@@ -1,6 +1,7 @@
 """Refresh public profile graphics with Python's standard library only."""
 import json
 import math
+import os
 import re
 import urllib.request
 from datetime import date, timedelta
@@ -130,6 +131,8 @@ def render_mission(days, total, animated=True):
 
 def fetch(url):
     request = urllib.request.Request(url, headers={'User-Agent': USER+'-profile-generator', 'Accept': 'application/vnd.github+json' if 'api.github.com' in url else 'text/html'})
+    if url.startswith('https://api.github.com/') and os.environ.get('GITHUB_TOKEN'):
+        request.add_header('Authorization', 'Bearer ' + os.environ['GITHUB_TOKEN'])
     with urllib.request.urlopen(request, timeout=40) as response:
         return response.read().decode('utf-8')
 

@@ -6,10 +6,18 @@ from unittest.mock import patch
 from urllib.error import URLError
 from xml.etree import ElementTree as ET
 
-from generate_profile import main, parse_calendar, render_mission
+from generate_profile import fetch, main, parse_calendar, render_mission
 
 
 class ProfileChecks(unittest.TestCase):
+    def test_workflow_token_is_only_sent_to_github_api(self):
+        with patch.dict('os.environ', {'GITHUB_TOKEN': 'test-token'}), patch('urllib.request.urlopen') as open_url:
+            open_url.return_value.__enter__.return_value.read.return_value = b'ok'
+            fetch('https://api.github.com/users/ThouSyntaxTerror')
+            self.assertEqual(open_url.call_args.args[0].get_header('Authorization'), 'Bearer test-token')
+            fetch('https://github.com/users/ThouSyntaxTerror/contributions')
+            self.assertIsNone(open_url.call_args.args[0].get_header('Authorization'))
+
     def test_refresh_failure_preserves_existing_graphics(self):
         for response in (URLError('GitHub unavailable'), '<html>Unexpected login page</html>'):
             with self.subTest(response=response), tempfile.TemporaryDirectory() as directory:

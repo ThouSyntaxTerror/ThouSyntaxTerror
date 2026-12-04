@@ -29,6 +29,8 @@ jobs:
       - name: Check generator
         run: python scripts/test_profile.py
       - name: Refresh public graphics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/generate_profile.py
       - name: Commit changed graphics
         run: |

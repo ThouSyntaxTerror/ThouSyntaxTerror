@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="292" viewBox="0 0 1000 292" role="img" aria-labelledby="title">
-<title id="title">Atharv More, ThouSyntaxTerror. Red and black terminal header.</title>
-<style>text{font-family:Consolas,DejaVu Sans Mono,monospace}</style>
-<rect x=".5" y=".5" width="999" height="291" fill="#090909" stroke="#303030"/>
-<path d="M.5 30.5H999" stroke="#303030"/>
-<rect x="14" y="11" width="8" height="8" fill="#ef4444"/><rect x="28" y="11" width="8" height="8" fill="#5b2525"/><rect x="42" y="11" width="8" height="8" fill="#303030"/>
-<text x="24" y="68" fill="#ef4444" font-size="14" font-weight="400" >atharv@thousyntaxterror:~</text><text x="24" y="97" fill="#a3a3a3" font-size="16" font-weight="400" >$ whoami</text><text x="24" y="153" fill="#ececec" font-size="44" font-weight="700" >ATHARV MORE</text><text x="26" y="189" fill="#a3a3a3" font-size="16" font-weight="400" >@ThouSyntaxTerror</text><path d="M26 219H596" stroke="#303030"/><text x="26" y="252" fill="#ef4444" font-size="17" font-weight="600" >$ _</text><path d="M802 61L895 253H860L837 203H767L744 253H710Z M802 121L779 176H825Z" fill="#ef4444" fill-rule="evenodd"/><path d="M698 268H908M698 50H730M876 50H908" stroke="#5b2525"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="title">
+<title id="title">Atharv More — software development, local AI and geospatial data.</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif}.mono{font-family:Consolas,monospace}</style>
+<rect x=".5" y=".5" width="999" height="249" rx="10" fill="#14191f" stroke="#303840"/>
+<path d="M32 1H116" stroke="#8bbfb5" stroke-width="2"/>
+<text x="40" y="48" fill="#8bbfb5" font-size="11" font-weight="600" letter-spacing="1.5">ATHARV MORE / @ThouSyntaxTerror</text><text x="38" y="113" fill="#e7edf2" font-size="46" font-weight="600" >Thoughtful code.</text><text x="38" y="165" fill="#e7edf2" font-size="46" font-weight="600" >Useful things.</text><text x="40" y="207" fill="#a5adb7" font-size="16" font-weight="400" >Software development · Local AI · Geospatial data</text><path d="M740 60H925V213H740Z M766 86H899V187H766Z M792 112H873V161H792Z" fill="none" stroke="#8bbfb5" stroke-opacity=".35"/><path d="M740 213L873 112M766 187L925 60" stroke="#8bbfb5" stroke-opacity=".45"/><circle cx="873" cy="112" r="4" fill="#8bbfb5"/></svg>

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/hero.svg" alt="Atharv More · ThouSyntaxTerror — terminal profile header" width="100%" />
+  <img src="./assets/hero.svg" alt="Atharv More · ThouSyntaxTerror — profile header" width="100%" />
 </div>
 
 <div align="center">
@@ -11,34 +11,24 @@
 
 <br />
 
-## Behind the builds
+## About
 
-**Code is the starting point. Understanding the system is the interesting part.**
+I build software with **Python and TypeScript**, with experience across web applications, local AI, and geospatial analysis. I enjoy working through the details: designing APIs, structuring data, evaluating models, and making the interface feel straightforward.
 
-I work mainly in **Python and TypeScript**, moving between application development and data-heavy problems. Along the way, I've learned to design APIs, structure databases, connect local models to useful context, and make sense of noisy spatial data.
-
-The habits I keep coming back to:
-
-- **Follow the data.** Understand where it comes from, how it changes, and what the output can support.
-- **Look past the demo.** Check failure cases, measure results, and make uncertainty visible.
-- **Finish the connection.** Bring the model, API, storage, and interface together into something usable.
+Working with real data has taught me to question the output, check the edge cases, and be clear about what a system can reliably do. Currently, I'm interested in retrieval systems, local inference, and better tools for everyday work.
 
 <br />
 
-## ▍ stack
+## Toolkit
 
-```txt
-PYTHON · TYPESCRIPT · JAVASCRIPT · SQL
-REACT · NEXT.JS · FASTAPI · STREAMLIT
-POSTGRESQL · SUPABASE · SQLITE
-OLLAMA · FAISS · SENTENCE TRANSFORMERS · SCIKIT-LEARN
-NUMPY · PANDAS · OPTUNA · LEAFLET
-GIT · VERCEL · PYTEST · VITEST
-```
+**Applications** — Python, TypeScript, JavaScript, React, Next.js, FastAPI, Streamlit<br />
+**AI & data** — Ollama, FAISS, Sentence Transformers, scikit-learn, NumPy, Pandas, Optuna<br />
+**Storage & maps** — SQL, PostgreSQL, Supabase, SQLite, Leaflet<br />
+**Workflow** — Git, Vercel, pytest, Vitest
 
 <br />
 
-## ▍ work
+## Selected work
 
 | project | what it is | stack |
 | :--- | :--- | :--- |
@@ -49,7 +39,7 @@ GIT · VERCEL · PYTEST · VITEST
 
 <br />
 
-## ▍ stats
+## In numbers
 
 <div align="center">
   <img width="100%" src="./assets/telemetry.svg" alt="Public GitHub repositories, followers, and yearly contributions" />
@@ -57,7 +47,7 @@ GIT · VERCEL · PYTEST · VITEST
 
 <br />
 
-## Asteroid sweep
+## The long game
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contributions-static.svg" />

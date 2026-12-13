@@ -41,10 +41,12 @@ Working with real data has taught me to question the output, check the edge case
 
 ## Open source
 
-**[sqlite-utils](https://github.com/simonw/sqlite-utils)** · Python / SQLite
+- **AI / ML · Sentence Transformers** — Reviewed route-dependent dimensions in an empty-embedding fix. [Review](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674) · Submitted
+- **Application security · detect-secrets** — Verified a credential-extraction change that breaks existing baseline hashes. [Review](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501) · Submitted
+- **Python / SQLite · sqlite-utils** — Proposed a blob-default decoding fix with regression tests. [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Open
+- **Testing · sqlite-utils** — Identified ineffective integer regression coverage; the author added stronger tests, independently verified. [Review and follow-up](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617)
 
-- **Fix proposed** — Correct lowercase blob-default decoding with SQLite regression tests. [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Open
-- **Code review** — Identified a regression test that missed a negative-integer bug and demonstrated precision loss. [Review on #799](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617) · Submitted
+[Contribution record & technical notes](CONTRIBUTIONS.md) — evidence, validation, and status as of 13 December 2026.
 
 <br />
 

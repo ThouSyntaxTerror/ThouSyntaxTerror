@@ -1,0 +1,159 @@
+# Open-source contributions
+
+Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
+
+Status checked: **13 December 2026**. This record separates proposed code, technical
+reviews, and verified outcomes. An open pull request is not a merged contribution.
+
+## Contribution record
+
+| Area | Project | Contribution and evidence | Status |
+| --- | --- | --- | --- |
+| AI / ML | [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | [Review of #4561](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674): reproduced route-dependent embedding dimensions in an empty-batch fix | Review submitted |
+| Application security | [detect-secrets](https://github.com/Yelp/detect-secrets) | [Review of #859](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501): verified a cross-plugin change to credential extraction and baseline hashes | Review submitted |
+| Python / databases | [sqlite-utils](https://github.com/simonw/sqlite-utils) | [Issue #1057](https://github.com/simonw/sqlite-utils/issues/1057) and [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058): lowercase blob-default decoding with regression tests | PR open; not merged |
+| Software testing | sqlite-utils | [Review of #799](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617): identified ineffective integer regression coverage | Author updated tests; independently verified |
+
+## AI / ML: embedding shape contracts
+
+**Problem.** PR #4561 proposes preserving dimensions for empty embedding batches.
+With a Router model, its empty-output code reads the first route's width instead
+of the route selected by `encode_document()`. A document batch can therefore have
+different dimensions depending on whether it is empty.
+
+**Verification.** On reviewed head `80300b6`, a local model built with the standard
+`Router` and `BoW` modules produced `(0, 2)` for `encode_document([])` and `(1, 3)`
+for `encode_document(['hello'])`. Concatenation raised `ValueError`. The model used
+two query vocabulary entries and three document vocabulary entries. It required
+no pretrained weights, training run, GPU, or Hub connection.
+
+**Contribution.** Submitted a runnable public-interface reproduction and pointed
+to the existing route-aware follow-up in
+[PR #4549](https://github.com/huggingface/sentence-transformers/pull/4549), rather
+than opening a competing fix. The review asks that the same task/modality-aware
+resolution and regression coverage be applied to #4561.
+
+**Skills demonstrated.** PyTorch tensor shapes, embedding APIs, asymmetric
+encoders, edge-case testing, and reading changes across related PRs. These apply
+to retrieval and ML application pipelines where batches can become empty after
+filtering.
+
+**Limits.** This was a focused CPU reproduction on Windows / Python 3.12 with Hub
+offline mode enabled. No full Sentence Transformers test suite was run. The
+example tests an API contract; it is not a retrieval-quality benchmark or a
+production deployment. No author response or accepted change is claimed.
+
+## Application security: secret-scanner compatibility
+
+**Problem.** PR #859 replaces capture-group extraction with `match.group(0)` in
+the shared regex detector. Some plugins intentionally capture only the secret,
+so the change reaches beyond the GitHub token issue it is meant to fix.
+
+**Verification.** At reviewed head `de43fe5`, the Basic Auth plugin extracted
+`://alice:syntheticPassword123@` from a synthetic URL. Upstream extracted only
+`syntheticPassword123`. Comparing the same file and password confirmed that
+`secret_hash` also changed. Existing Basic Auth baseline entries would therefore
+no longer match those unchanged credentials.
+
+The existing Basic Auth and GitHub plugin tests passed: **9 passed**. That shows
+why a regression asserting the actual extracted value and hash is useful in
+addition to checking finding counts.
+
+**Contribution.** Submitted the reproduction and suggested keeping the fix local
+to the token regexes by using non-capturing structural groups. Linked the
+existing narrower approach in
+[PR #1016](https://github.com/Yelp/detect-secrets/pull/1016).
+
+**Skills demonstrated.** Defensive code review, regex capture semantics,
+secret-scanning baselines, compatibility analysis, and synthetic security tests.
+The work is relevant to application security and developer security tooling.
+
+**Limits.** No real credentials, third-party scans, or credential-verification
+requests were used. This is a compatibility review, not a vulnerability finding,
+penetration test, CVE, or bug-bounty result. The full suite was not run. No author
+response or accepted change is claimed.
+
+## Python / databases: blob-default decoding
+
+**Problem.** SQLite accepts both `x'00ff'` and `X'00ff'` as blob literals, but
+`Table.default_values` decoded only the uppercase spelling. Lowercase defaults
+were returned as SQL text instead of Python bytes, disagreeing with the value
+SQLite actually inserted.
+
+**Change.** Proposed a case-insensitive check of the two-character blob prefix,
+with four real SQLite tests covering lowercase/uppercase prefixes and
+empty/nonempty values. No schema or stored-data modification is introduced.
+
+**Verification.** The two lowercase cases failed before the fix while the two
+uppercase controls passed. After the change:
+
+- Introspection module: **64 passed**.
+- Full local suite: **1,800 passed, 23 skipped**.
+- Black and Flake8 on changed files, plus `git diff --check`: passed.
+
+**Skills demonstrated.** Root-cause debugging, SQLite type semantics, regression
+tests, minimal patches, and reporting validation honestly.
+
+**Limits.** Tested on Windows / CPython 3.12. The suite emitted 32 Click
+`isolated_filesystem` deprecation warnings from existing tests. Other operating
+systems, Python versions, and optional functionality behind skipped tests were
+not verified locally. At submission, hosted checks required maintainer approval
+and the documentation-preview workflow had a startup failure with no jobs
+exposed. [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058) remains open.
+
+## Software testing: a review that changed the tests
+
+**Finding.** The negative-integer fix in PR #799 initially added `-5` to an
+equality-only test. Python considers `-5.0 == -5` true, so that test passed even
+when the decoder returned the wrong type. The unchanged decoder also rounded
+`-9007199254740993` to `-9007199254740992.0`.
+
+**Verified interaction.** After the review, the PR author pushed
+[commit f8dcc65](https://github.com/simonw/sqlite-utils/commit/f8dcc65d6c745f4c13f0bc00ddadf31eb2ed198c).
+It adds an explicit `int` type assertion and cases for `-5`,
+`-9007199254740993`, and SQLite's minimum signed 64-bit integer.
+
+**Independent check.** All **3 new tests passed** with the PR's decoder and
+**all 3 failed** when run with the unchanged upstream decoder. The type assertion
+catches values that remain numerically equal; the large non-power-of-two value
+also exposes actual precision loss.
+
+**Skills demonstrated.** Reviewing tests for effectiveness, floating-point
+precision, boundary cases, and constructive technical feedback.
+
+**Limits.** The author wrote the follow-up commit. This record claims the review
+and verification, not authorship of their patch. Only the targeted new tests were
+run in this follow-up check. PR #799 is still open.
+
+## Using this work in job applications
+
+For 2027 applications, these examples provide concrete discussion material for
+Python engineering, ML application / retrieval, and application-security roles.
+They demonstrate specific engineering work, not professional employment,
+production adoption, or a guarantee of hiring outcomes.
+
+Accurate wording while the work is pending:
+
+- **Python:** Submitted a SQLite introspection fix with regression coverage;
+  validated against 1,800 passing local tests, with 23 skipped.
+- **AI / ML:** Reviewed embedding-pipeline changes and reproduced a route-specific
+  empty-batch dimension mismatch using offline PyTorch models.
+- **Application security:** Reviewed a secret-scanner change and demonstrated a
+  cross-plugin baseline-hash regression using synthetic inputs.
+- **Testing:** Identified ineffective regression coverage; the PR author added
+  type and boundary assertions, independently verified against fixed and unfixed
+  decoders.
+
+Before using these in an interview, be able to explain the input, expected
+behavior, root cause, test, and limits in your own words. Update “submitted” to
+“merged” only after upstream actually merges the corresponding PR.
+
+## Attribution and status
+
+Contributions were submitted through **ThouSyntaxTerror**. AI assistance was
+disclosed in the relevant issue, PR, and reviews. No AI co-author was added to
+the submitted fix or the profile documentation. Tests and reproductions used
+synthetic data; no private project source or operational data was published.
+
+Statuses are a dated snapshot, not an automatically updated feed. Public links
+above are the source of truth for later reviews, checks, and merges.

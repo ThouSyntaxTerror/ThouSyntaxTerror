@@ -54,12 +54,13 @@ def panel(body, height, label):
 
 
 def render_hero():
-    b = text(40, 48, 'ATHARV MORE / @ThouSyntaxTerror', 11, ACCENT, 600, 'letter-spacing="1.5"')
-    b += text(38, 113, 'Thoughtful code.', 46, TEXT, 600)
-    b += text(38, 165, 'Useful things.', 46, TEXT, 600)
+    b = text(40, 48, '@ThouSyntaxTerror / SOFTWARE & SYSTEMS', 11, ACCENT, 600, 'letter-spacing="1.5"')
+    b += text(37, 122, 'Atharv More', 60, TEXT, 600, 'letter-spacing="-2"')
+    b += text(40, 165, 'Thoughtful code. Useful things.', 22, TEXT)
     b += text(40, 207, 'Software development · Local AI · Geospatial data', 16, MUTED)
-    b += '<path d="M740 60H925V213H740Z M766 86H899V187H766Z M792 112H873V161H792Z" fill="none" stroke="#8bbfb5" stroke-opacity=".35"/>'
-    b += '<path d="M740 213L873 112M766 187L925 60" stroke="#8bbfb5" stroke-opacity=".45"/><circle cx="873" cy="112" r="4" fill="#8bbfb5"/>'
+    b += '<path d="M744 55H928V215H744Z M724 75H948V195H724Z" fill="none" stroke="#8bbfb5" stroke-opacity=".2"/>'
+    b += '<path d="M771 162L800 99L829 162M782 140H818M841 162V99L869 136L897 99V162" fill="none" stroke="#bfe4d8" stroke-width="3" stroke-linejoin="round"/>'
+    b += text(836, 190, 'BUILD / LEARN / REFINE', 8, MUTED, 400, 'text-anchor="middle" letter-spacing="1.4"')
     return panel(b, 250, 'Atharv More — software development, local AI and geospatial data.')
 
 
@@ -129,6 +130,26 @@ def render_mission(days, total, animated=True):
     return panel(b, 500, f'{total} contributions in the last year. '+('Animated asteroid sweep with rocket shots and fragments. ' if animated else 'Static activity archive. ')+'Every cell is a real contribution day; brightness indicates activity intensity. The flight samples up to 18 active days.')
 
 
+def render_stats(profile, days, total):
+    body = text(36, 42, 'A little momentum', 18, TEXT, 600)
+    for x,value,label in [(38,profile['public_repos'],'PUBLIC REPOS'),(280,profile['followers'],'FOLLOWERS'),(522,total,'CONTRIBUTIONS'),(764,sum(bool(level) for _,level in days),'ACTIVE DAYS')]:
+        body += text(x, 100, f'{value:,}', 40, TEXT, 600)+text(x, 126, label, 10, MUTED, 500, 'letter-spacing="1.2"')
+    body += '<path d="M38 150H962" stroke="#303840"/>'
+    body += text(38, 182, 'THE RHYTHM', 10, ACCENT, 600, 'letter-spacing="1.5"')
+    body += text(38, 205, 'Active days by month', 12, MUTED)
+    months = {}
+    for day, level in days:
+        key = day.replace(day=1)
+        months[key] = months.get(key, 0) + bool(level)
+    for i,(month,count) in enumerate(months.items()):
+        x = 280+i*52
+        height = count/31*55
+        body += f'<rect x="{x}" y="{220-height:.2f}" width="30" height="{height:.2f}" rx="2" fill="{ACCENT}"><title>{month:%B %Y}: {count} active days in the displayed calendar</title></rect>'
+        body += text(x+15, 239, month.strftime('%b'), 9, MUTED, extra='text-anchor="middle"')
+    body += text(38, 270, f'PUBLIC GITHUB DATA / {days[0][0]:%d %b %Y} — {days[-1][0]:%d %b %Y} / EDGE MONTHS MAY BE PARTIAL', 9, MUTED)
+    return panel(body, 292, 'Public GitHub metrics and active days per month. Edge months may be partial.')
+
+
 def fetch(url):
     request = urllib.request.Request(url, headers={'User-Agent': USER+'-profile-generator', 'Accept': 'application/vnd.github+json' if 'api.github.com' in url else 'text/html'})
     if url.startswith('https://api.github.com/') and os.environ.get('GITHUB_TOKEN'):
@@ -144,11 +165,7 @@ def main():
     profile = json.loads(fetch(f'https://api.github.com/users/{USER}'))
     if profile.get('login','').lower() != USER.lower():
         raise ValueError('Unexpected profile response')
-    body = text(36, 65, 'On GitHub', 14, ACCENT, 600)
-    for x,value,label in [(38,profile['public_repos'],'PUBLIC REPOSITORIES'),(360,profile['followers'],'FOLLOWERS'),(670,total,'YEARLY CONTRIBUTIONS')]:
-        body += text(x, 119, f'{value:,}', 44, TEXT, 700)+text(x, 150, label, 11, MUTED, 500, 'class="mono" letter-spacing="1"')
-    body += text(38, 177, f'SOURCE: GITHUB PUBLIC PROFILE / UPDATED {days[-1][0].isoformat()}', 10, MUTED, 400, 'class="mono"')
-    files = {'hero.svg':render_hero(), 'telemetry.svg':panel(body,200,'Public GitHub metrics: '+str(profile['public_repos'])+' repositories, '+str(profile['followers'])+' followers, '+str(total)+' yearly contributions.'), 'contributions.svg':render_mission(days,total), 'contributions-static.svg':render_mission(days,total,False)}
+    files = {'hero.svg':render_hero(), 'telemetry.svg':render_stats(profile,days,total), 'contributions.svg':render_mission(days,total), 'contributions-static.svg':render_mission(days,total,False)}
     from xml.etree import ElementTree as ET
     for svg in files.values():
         ET.fromstring(svg)

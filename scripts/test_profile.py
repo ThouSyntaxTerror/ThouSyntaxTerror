@@ -6,10 +6,17 @@ from unittest.mock import patch
 from urllib.error import URLError
 from xml.etree import ElementTree as ET
 
-from generate_profile import fetch, main, parse_calendar, render_mission
+from generate_profile import fetch, main, parse_calendar, render_mission, render_stats
 
 
 class ProfileChecks(unittest.TestCase):
+    def test_monthly_chart_counts_active_days_not_intensity(self):
+        svg = render_stats({'public_repos': 13, 'followers': 3}, [(date(2026, 1, 31), 4), (date(2026, 2, 1), 0), (date(2026, 2, 2), 2)], 6)
+        root = ET.fromstring(svg)
+        titles = [node.text for node in root.iter('{http://www.w3.org/2000/svg}title')]
+        self.assertIn('January 2026: 1 active days in the displayed calendar', titles)
+        self.assertIn('February 2026: 1 active days in the displayed calendar', titles)
+
     def test_workflow_token_is_only_sent_to_github_api(self):
         with patch.dict('os.environ', {'GITHUB_TOKEN': 'test-token'}), patch('urllib.request.urlopen') as open_url:
             open_url.return_value.__enter__.return_value.read.return_value = b'ok'

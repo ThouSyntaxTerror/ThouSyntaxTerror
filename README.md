@@ -39,6 +39,15 @@ Working with real data has taught me to question the output, check the edge case
 
 <br />
 
+## Open source
+
+**[sqlite-utils](https://github.com/simonw/sqlite-utils)** · Python / SQLite
+
+- **Fix proposed** — Correct lowercase blob-default decoding with SQLite regression tests. [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Open
+- **Code review** — Identified a regression test that missed a negative-integer bug and demonstrated precision loss. [Review on #799](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617) · Submitted
+
+<br />
+
 ## In numbers
 
 <div align="center">

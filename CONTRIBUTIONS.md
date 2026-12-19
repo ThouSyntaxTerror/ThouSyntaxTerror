@@ -162,6 +162,11 @@ uppercase controls passed. After the change:
 - Full local suite: **1,800 passed, 23 skipped**.
 - Black and Flake8 on changed files, plus `git diff --check`: passed.
 
+**4.4 integration check** · Applied the same commit to a separate checkout of
+[release 4.4](https://github.com/simonw/sqlite-utils/commit/ede1f8ff4d8b0c3de3559bebe92ee57c2d2bc564).
+The patch applied cleanly. The full suite had **1,886 passes, 23 skips and
+32 warnings**. The submitted branch remains unchanged.
+
 **Skills demonstrated.** Root-cause debugging, SQLite type semantics, regression
 tests, minimal patches, and reporting validation honestly.
 
@@ -193,8 +198,13 @@ also exposes actual precision loss.
 precision, boundary cases, and constructive technical feedback.
 
 **Limits.** The author wrote the follow-up commit. This record claims the review
-and verification, not authorship of their patch. Only the targeted new tests were
-run in this follow-up check. PR #799 is still open.
+and verification of their patch. PR #799 is still open.
+
+**[4.4 follow-up](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6426399184)** ·
+The new release conflicts with the PR in the decoder and its tests. I tested
+a local resolution that keeps the release's escaped-quote handling alongside
+the integer fix. All **96 introspection tests** passed. I shared the resolution
+with the author and left their branch untouched.
 
 ## Using this work in job applications
 

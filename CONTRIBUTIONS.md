@@ -2,19 +2,73 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-Status checked: **13 December 2026**. This record separates proposed code, technical
-reviews, and verified outcomes. An open pull request is not a merged contribution.
+**20 December 2026** · Five open pull requests and three code reviews.
+The results below come from local tests. GitHub Actions still requires maintainer
+action on the five pull requests.
 
 ## Contribution record
 
 | Area | Project | Contribution and evidence | Status |
 | --- | --- | --- | --- |
-| AI / ML | [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | [Review of #4561](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674): reproduced route-dependent embedding dimensions in an empty-batch fix | Review submitted |
+| Machine learning | Sentence Transformers | [PR #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Float16 clustering at the cosine threshold | Open |
+| Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
+| Application security | Yelp detect-secrets | [PR #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Precision for plugins with zero false positives | Open |
+| Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | Open |
+| AI / ML | [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | [Review of #4561](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674) · Reproduced route-dependent embedding dimensions in an empty-batch fix | PR closed without merge |
 | Application security | [detect-secrets](https://github.com/Yelp/detect-secrets) | [Review of #859](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501): verified a cross-plugin change to credential extraction and baseline hashes | Review submitted |
 | Python / databases | [sqlite-utils](https://github.com/simonw/sqlite-utils) | [Issue #1057](https://github.com/simonw/sqlite-utils/issues/1057) and [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058): lowercase blob-default decoding with regression tests | PR open; not merged |
 | Software testing | sqlite-utils | [Review of #799](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617): identified ineffective integer regression coverage | Author updated tests; independently verified |
 
-## AI / ML: embedding shape contracts
+## Machine learning and retrieval
+
+### Sentence Transformers · Clustering at a cosine threshold
+
+A half-precision model gave two sentences a cosine similarity of **0.74984**.
+The clustering function grouped them at a cutoff of **0.75** because its
+normalization rounded the score up. [The patch](https://github.com/huggingface/sentence-transformers/pull/4646)
+uses the same tensor conversion as `cos_sim` before normalization. This increases
+working memory for half-precision inputs.
+
+With a local `StaticEmbedding` model on CPU, the pair now stays apart at 0.75
+and clusters at 0.749. The retrieval and similarity modules had **338 passes,
+30 skips and one deselected test**. Ruff checks passed. GPU behavior and the
+full suite remain untested.
+
+### BM25S · Repeated evaluation cutoffs
+
+Asking for rank 1 twice gave a perfect one-query run **2.0** for NDCG, MAP,
+recall and precision. With three perfect queries it gave **0.66667**. The
+evaluator accumulated and divided the same metric twice.
+[The fix](https://github.com/xhluca/bm25s/pull/253) keeps each cutoff once, in request order.
+
+All three BEIR utility tests passed. Six comparisons with `pytrec-eval-terrier`
+matched the distinct-cutoff results across one to three queries and two rankings.
+The UTF-8 Windows core run had **172 passes, two skips and three failures**.
+The same tie-ordering and line-ending failures reproduced on the unchanged base.
+
+## Security and developer tools
+
+### Yelp detect-secrets · Audit precision
+
+A plugin with one true positive and no false positives reported **0.0** precision.
+[The fix](https://github.com/Yelp/detect-secrets/pull/1029) checks whether any
+labelled findings exist before dividing. The all-true case now scores **1.0**,
+while all-false and unlabelled cases still score **0.0**. All **37 audit tests**
+passed. The change leaves detection rules and baseline data untouched.
+
+### rattle-doctor · AnTT primer check
+
+[rattle-doctor](https://github.com/Zdgsd/rattle-doctor) is a community tool for
+Anthropic's Rattle research preview. Its first-run check looked for `src/Toy.antt`
+from inside `src`. A relative checkout also broke the path to the checker.
+[The patch](https://github.com/Zdgsd/rattle-doctor/pull/2) runs both lookups from
+the checkout's `antt` directory.
+
+The regression test uses a stand-in executable to verify the arguments and
+file location. Relative and absolute paths containing spaces passed in Git Bash,
+as did the existing harness tests. This check did not build AnTT or verify a proof.
+
+## AI / ML · Embedding shape review
 
 **Problem.** PR #4561 proposes preserving dimensions for empty embedding batches.
 With a Router model, its empty-output code reads the first route's width instead
@@ -41,7 +95,8 @@ filtering.
 **Limits.** This was a focused CPU reproduction on Windows / Python 3.12 with Hub
 offline mode enabled. No full Sentence Transformers test suite was run. The
 example tests an API contract; it is not a retrieval-quality benchmark or a
-production deployment. No author response or accepted change is claimed.
+production deployment. On 15 December the [maintainer closed the PR](https://github.com/huggingface/sentence-transformers/pull/4561)
+and recommended that callers skip empty batches.
 
 ## Application security: secret-scanner compatibility
 
@@ -136,10 +191,12 @@ Accurate wording while the work is pending:
 
 - **Python:** Submitted a SQLite introspection fix with regression coverage;
   validated against 1,800 passing local tests, with 23 skipped.
-- **AI / ML:** Reviewed embedding-pipeline changes and reproduced a route-specific
-  empty-batch dimension mismatch using offline PyTorch models.
-- **Application security:** Reviewed a secret-scanner change and demonstrated a
-  cross-plugin baseline-hash regression using synthetic inputs.
+- **AI / ML** · Submitted fixes for float16 clustering in Sentence Transformers and
+  repeated cutoffs in BM25S retrieval evaluation. Verified both through public APIs.
+- **Application security** · Submitted a correction to secret-scanner audit precision
+  and reviewed a separate baseline compatibility change using synthetic inputs.
+- **Developer tools** · Submitted a fix for a Rattle community tool and added a
+  repeatable test for relative and absolute checkout paths.
 - **Testing:** Identified ineffective regression coverage; the PR author added
   type and boundary assertions, independently verified against fixed and unfixed
   decoders.
@@ -151,9 +208,9 @@ behavior, root cause, test, and limits in your own words. Update “submitted”
 ## Attribution and status
 
 Contributions were submitted through **ThouSyntaxTerror**. AI assistance was
-disclosed in the relevant issue, PR, and reviews. No AI co-author was added to
-the submitted fix or the profile documentation. Tests and reproductions used
-synthetic data; no private project source or operational data was published.
+disclosed in the relevant issue, pull requests and reviews. No AI co-author was
+added to these commits. Tests used synthetic inputs and public test fixtures.
+No private project source or operational data was published.
 
 Statuses are a dated snapshot, not an automatically updated feed. Public links
 above are the source of truth for later reviews, checks, and merges.

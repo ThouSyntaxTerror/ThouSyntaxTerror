@@ -41,12 +41,15 @@ Working with real data has taught me to question the output, check the edge case
 
 ## Open source
 
-- **AI / ML · Sentence Transformers** — Reviewed route-dependent dimensions in an empty-embedding fix. [Review](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674) · Submitted
-- **Application security · detect-secrets** — Verified a credential-extraction change that breaks existing baseline hashes. [Review](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501) · Submitted
-- **Python / SQLite · sqlite-utils** — Proposed a blob-default decoding fix with regression tests. [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Open
-- **Testing · sqlite-utils** — Identified ineffective integer regression coverage; the author added stronger tests, independently verified. [Review and follow-up](https://github.com/simonw/sqlite-utils/pull/799#pullrequestreview-6317873617)
+Selected pull requests · Open as of 20 December 2026
 
-[Contribution record & technical notes](CONTRIBUTIONS.md) — evidence, validation, and status as of 13 December 2026.
+- [Sentence Transformers #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Keep float16 rounding from clustering sentences below the cosine threshold.
+- [BM25S #253](https://github.com/xhluca/bm25s/pull/253) · Prevent repeated cutoffs from distorting retrieval benchmarks.
+- [Yelp detect-secrets #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Correct audit precision when every labelled finding is a true positive.
+- [rattle-doctor #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · Fix the AnTT primer check for relative and absolute checkout paths.
+- [sqlite-utils #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Decode lowercase SQLite blob defaults as bytes.
+
+[Technical notes, code reviews and test results →](CONTRIBUTIONS.md)
 
 <br />
 

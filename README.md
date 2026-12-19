@@ -44,6 +44,7 @@ Working with real data has taught me to question the output, check the edge case
 Selected pull requests · Open as of 20 December 2026
 
 - [Sentence Transformers #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Keep float16 rounding from clustering sentences below the cosine threshold.
+- [Ollama Python #882](https://github.com/ollama/ollama-python/pull/882) · Handle web searches with no matches in the Python SDK and its examples.
 - [BM25S #253](https://github.com/xhluca/bm25s/pull/253) · Prevent repeated cutoffs from distorting retrieval benchmarks.
 - [Yelp detect-secrets #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Correct audit precision when every labelled finding is a true positive.
 - [rattle-doctor #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · Fix the AnTT primer check for relative and absolute checkout paths.

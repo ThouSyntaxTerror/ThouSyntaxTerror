@@ -2,15 +2,16 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**20 December 2026** · Five open pull requests and three code reviews.
+**20 December 2026** · Six open pull requests and three code reviews.
 The results below come from local tests. GitHub Actions still requires maintainer
-action on the five pull requests.
+action on the six pull requests.
 
 ## Contribution record
 
 | Area | Project | Contribution and evidence | Status |
 | --- | --- | --- | --- |
 | Machine learning | Sentence Transformers | [PR #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Float16 clustering at the cosine threshold | Open |
+| AI tooling | Ollama Python | [PR #882](https://github.com/ollama/ollama-python/pull/882) · Empty web search responses | Open |
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
 | Application security | Yelp detect-secrets | [PR #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Precision for plugins with zero false positives | Open |
 | Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | Open |
@@ -34,6 +35,19 @@ and clusters at 0.749. The retrieval and similarity modules had **338 passes,
 30 skips and one deselected test**. Ruff checks passed. GPU behavior and the
 full suite remain untested.
 
+### Ollama Python · Web searches with no matches
+
+The [API schema](https://github.com/ollama/ollama/blob/8a71c43b48a2f3adc89651b62d0ee95060f08cea/docs/openapi.yaml#L1716-L1724)
+allows a search with no matches to return `{"results": null}`. The Python SDK
+raised a validation error. [The patch](https://github.com/ollama/ollama-python/pull/882)
+keeps the key required, preserves null as `None` and updates two examples
+that iterate over the results.
+
+All **10 focused tests** passed. Both sync and async clients also handled
+mocked responses without a live API call. The full suite had **154 passes and
+eight failures**. All eight image and blob file tests also failed on the
+unchanged Windows checkout.
+
 ### BM25S · Repeated evaluation cutoffs
 
 Asking for rank 1 twice gave a perfect one-query run **2.0** for NDCG, MAP,
@@ -54,7 +68,9 @@ A plugin with one true positive and no false positives reported **0.0** precisio
 [The fix](https://github.com/Yelp/detect-secrets/pull/1029) checks whether any
 labelled findings exist before dividing. The all-true case now scores **1.0**,
 while all-false and unlabelled cases still score **0.0**. All **37 audit tests**
-passed. The change leaves detection rules and baseline data untouched.
+passed. With the project's pinned test dependencies and LF line endings, the
+full suite had **1,034 passes, six expected failures and 23 warnings**.
+The change leaves detection rules and baseline data untouched.
 
 ### rattle-doctor · AnTT primer check
 

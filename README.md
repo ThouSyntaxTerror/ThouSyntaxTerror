@@ -47,7 +47,8 @@ Selected pull requests · Open as of 20 December 2026
 - [Ollama Python #882](https://github.com/ollama/ollama-python/pull/882) · Handle web searches with no matches in the Python SDK and its examples.
 - [BM25S #253](https://github.com/xhluca/bm25s/pull/253) · Prevent repeated cutoffs from distorting retrieval benchmarks.
 - [Yelp detect-secrets #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Correct audit precision when every labelled finding is a true positive.
-- [rattle-doctor #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · Fix the AnTT primer check for relative and absolute checkout paths.
+- [python-chess #1246](https://github.com/niklasf/python-chess/pull/1246) · Parse analysis from single-CPU chess engines that omit the CPU number.
+- [rattle-doctor #3](https://github.com/Zdgsd/rattle-doctor/pull/3) · Warn Windows ARM64 users when Rattle needs x86 emulation in WSL2.
 - [sqlite-utils #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Decode lowercase SQLite blob defaults as bytes.
 
 [Technical notes, code reviews and test results →](CONTRIBUTIONS.md)

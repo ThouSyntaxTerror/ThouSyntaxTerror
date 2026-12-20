@@ -2,9 +2,8 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**20 December 2026** · Six open pull requests and three code reviews.
-The results below come from local tests. GitHub Actions still requires maintainer
-action on the six pull requests.
+**20 December 2026** · Nine open pull requests and three code reviews.
+Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
 
@@ -15,6 +14,9 @@ action on the six pull requests.
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
 | Application security | Yelp detect-secrets | [PR #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Precision for plugins with zero false positives | Open |
 | Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | Open |
+| Game engines | python-chess | [PR #1246](https://github.com/niklasf/python-chess/pull/1246) · Single-CPU UCI analysis | Open |
+| Application security | Yelp detect-secrets | [PR #1030](https://github.com/Yelp/detect-secrets/pull/1030) · Audit counts for unknown types | Open |
+| Developer tools | rattle-doctor | [PR #3](https://github.com/Zdgsd/rattle-doctor/pull/3) · Windows ARM64 diagnostics | Open |
 | AI / ML | [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | [Review of #4561](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674) · Reproduced route-dependent embedding dimensions in an empty-batch fix | PR closed without merge |
 | Application security | [detect-secrets](https://github.com/Yelp/detect-secrets) | [Review of #859](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501): verified a cross-plugin change to credential extraction and baseline hashes | Review submitted |
 | Python / databases | [sqlite-utils](https://github.com/simonw/sqlite-utils) | [Issue #1057](https://github.com/simonw/sqlite-utils/issues/1057) and [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058): lowercase blob-default decoding with regression tests | PR open; not merged |
@@ -60,7 +62,29 @@ matched the distinct-cutoff results across one to three queries and two rankings
 The UTF-8 Windows core run had **172 passes, two skips and three failures**.
 The same tie-ordering and line-ending failures reproduced on the unchanged base.
 
+## Chess engine integration
+
+The [UCI protocol](https://backscattering.de/chess/uci/) lets a single-CPU engine omit
+the CPU number. Given `info currline e2e4 e7e5 depth 8`, python-chess tried to
+convert `e2e4` to an integer and lost the line. [PR #1246](https://github.com/niklasf/python-chess/pull/1246)
+preserves the first move and assigns the line to CPU 1. The regression covers
+both moves and the trailing depth. The engine suite had **29 passes and 11 skips**.
+
 ## Security and developer tools
+
+### Yelp detect-secrets · Historical audit reports
+
+A single unrecognized result type raised `KeyError` when formatting audit statistics.
+[PR #1030](https://github.com/Yelp/detect-secrets/pull/1030) keeps a separate count
+for each unknown type. A synthetic baseline exercises both JSON and text output.
+All **37 audit tests passed**. The change only applies after a baseline loads.
+
+### rattle-doctor · Windows ARM64
+
+An emulated shell can report x86_64 on an ARM64 host. [PR #3](https://github.com/Zdgsd/rattle-doctor/pull/3)
+checks Windows architecture hints and points users to the QEMU registration in WSL2.
+Seven simulated configurations passed in Git Bash. Physical ARM64 hardware and
+WSL2 remain unverified.
 
 ### Yelp detect-secrets · Audit precision
 
@@ -219,8 +243,10 @@ Accurate wording while the work is pending:
   validated against 1,800 passing local tests, with 23 skipped.
 - **AI / ML** · Submitted fixes for float16 clustering in Sentence Transformers and
   repeated cutoffs in BM25S retrieval evaluation. Verified both through public APIs.
-- **Application security** · Submitted a correction to secret-scanner audit precision
-  and reviewed a separate baseline compatibility change using synthetic inputs.
+- **Application security** · Submitted two fixes to Yelp's detect-secrets for
+  audit precision and reporting on historical baselines with unknown types.
+- **Game tooling** · Submitted a UCI parser fix to python-chess with regression
+  coverage for single-CPU analysis and trailing search depth.
 - **Developer tools** · Submitted a fix for a Rattle community tool and added a
   repeatable test for relative and absolute checkout paths.
 - **Testing:** Identified ineffective regression coverage; the PR author added

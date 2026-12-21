@@ -2,7 +2,7 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**21 December 2026** · Two merged pull requests, nine open pull requests and three code reviews.
+**21 December 2026** · Two merged pull requests, ten open pull requests and four code reviews.
 Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
@@ -15,6 +15,8 @@ Test counts reflect local runs. Each pull request links to its latest CI and rev
 | Game engines | python-chess | [PR #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserve per-CPU lines and per-move refutations | Open |
 | AI tooling | Ollama Python | [PR #882](https://github.com/ollama/ollama-python/pull/882) · Empty web search responses | Open |
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
+| Retrieval | BM25S | [PR #256](https://github.com/xhluca/bm25s/pull/256) · Compact storage for non-contiguous tokenizer IDs | Open |
+| Retrieval | BM25S | [Review of #252](https://github.com/xhluca/bm25s/pull/252#pullrequestreview-6442696911) · Checked top-k ties and reproduced a ranking change after reload | Review submitted |
 | Application security | Yelp detect-secrets | [PR #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Precision for plugins with zero false positives | Open |
 | Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | Open |
 | Application security | Yelp detect-secrets | [PR #1030](https://github.com/Yelp/detect-secrets/pull/1030) · Audit counts for unknown types | Open |
@@ -75,6 +77,27 @@ All three BEIR utility tests passed. Six comparisons with `pytrec-eval-terrier`
 matched the distinct-cutoff results across one to three queries and two rankings.
 The UTF-8 Windows core run had **172 passes, two skips and three failures**.
 The same tie-ordering and line-ending failures reproduced on the unchanged base.
+
+### BM25S · Indexing a subset of a tokenizer vocabulary
+
+An index built from IDs 10, 42 and 1,000,000 crashed because the scorer used
+external IDs as offsets into a four-column array. [PR #256](https://github.com/xhluca/bm25s/pull/256)
+maps those IDs to contiguous columns and rebuilds the same mapping from the saved
+vocabulary. Queries keep their original IDs. Compact indexes require the vocabulary
+on load and a temporary copy of the remapped corpus during indexing.
+
+All **400 randomized weighted score comparisons** matched a dense-ID reference
+across five BM25 variants and both NumPy and SciPy matrix builders. All nine
+Numba tests passed. The core suite had 174 passes, two skips and the same three
+failures as the unchanged base (one tie-order check and two Windows newline checks).
+
+### BM25S · Top-k review
+
+On [#252 at e274c31](https://github.com/xhluca/bm25s/pull/252#pullrequestreview-6442696911),
+NumPy and Numba passed 28,428 checks against a full sort, covering every array
+of length 1 through 6 over {-1, 0, 1} and every valid k. A separate check found
+that a tokenized query switched from document 1 to document 0 after a JSON
+round trip. I shared a reproduction and linked the related persistence fix.
 
 ## Chess engine integration
 

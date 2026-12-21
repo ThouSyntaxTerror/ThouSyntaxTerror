@@ -41,15 +41,10 @@ Working with real data has taught me to question the output, check the edge case
 
 ## Open source
 
-Selected pull requests · Open as of 20 December 2026
+**Merged contributions**
 
-- [Sentence Transformers #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Keep float16 rounding from clustering sentences below the cosine threshold.
-- [Ollama Python #882](https://github.com/ollama/ollama-python/pull/882) · Handle web searches with no matches in the Python SDK and its examples.
-- [BM25S #253](https://github.com/xhluca/bm25s/pull/253) · Prevent repeated cutoffs from distorting retrieval benchmarks.
-- [Yelp detect-secrets #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Correct audit precision when every labelled finding is a true positive.
-- [python-chess #1246](https://github.com/niklasf/python-chess/pull/1246) · Parse analysis from single-CPU chess engines that omit the CPU number.
-- [rattle-doctor #3](https://github.com/Zdgsd/rattle-doctor/pull/3) · Warn Windows ARM64 users when Rattle needs x86 emulation in WSL2.
-- [sqlite-utils #1058](https://github.com/simonw/sqlite-utils/pull/1058) · Decode lowercase SQLite blob defaults as bytes.
+- [Hugging Face Sentence Transformers #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Fixed a float16 rounding error in clustering. In [Tom Aarsen's test on 50,000 Quora questions](https://github.com/huggingface/sentence-transformers/pull/4646#issuecomment-7915240242), cluster members below the 0.75 similarity cutoff dropped from **13 to 0**.
+- [python-chess #1246](https://github.com/niklasf/python-chess/pull/1246) · Fixed the UCI parser so single-CPU engines can omit the CPU number without losing the first move of an analysis line.
 
 [Technical notes, code reviews and test results →](CONTRIBUTIONS.md)
 

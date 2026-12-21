@@ -130,6 +130,22 @@ def render_mission(days, total, animated=True):
     return panel(b, 500, f'{total} contributions in the last year. '+('Animated asteroid sweep with rocket shots and fragments. ' if animated else 'Static activity archive. ')+'Every cell is a real contribution day; brightness indicates activity intensity. The flight samples up to 18 active days.')
 
 
+def streaks(days):
+    # The final calendar day may still be in progress.
+    current = longest = 0
+    previous = None
+    for day, level in days:
+        if previous is not None and (day - previous).days != 1:
+            current = 0
+        if level:
+            current += 1
+            longest = max(longest, current)
+        elif day != days[-1][0]:
+            current = 0
+        previous = day
+    return current, longest
+
+
 def render_stats(profile, days, total):
     body = text(36, 42, 'A little momentum', 18, TEXT, 600)
     for x,value,label in [(38,profile['public_repos'],'PUBLIC REPOS'),(280,profile['followers'],'FOLLOWERS'),(522,total,'CONTRIBUTIONS'),(764,sum(bool(level) for _,level in days),'ACTIVE DAYS')]:
@@ -146,8 +162,17 @@ def render_stats(profile, days, total):
         height = count/31*55
         body += f'<rect x="{x}" y="{220-height:.2f}" width="30" height="{height:.2f}" rx="2" fill="{ACCENT}"><title>{month:%B %Y}: {count} active days in the displayed calendar</title></rect>'
         body += text(x+15, 239, month.strftime('%b'), 9, MUTED, extra='text-anchor="middle"')
-    body += text(38, 270, f'PUBLIC GITHUB DATA / {days[0][0]:%d %b %Y} — {days[-1][0]:%d %b %Y} / EDGE MONTHS MAY BE PARTIAL', 9, MUTED)
-    return panel(body, 292, 'Public GitHub metrics and active days per month. Edge months may be partial.')
+    current, longest = streaks(days)
+    body += '<path d="M38 261H962" stroke="#303840"/>'
+    for x, count, label in [(38, current, 'CURRENT STREAK'), (280, longest, 'BEST IN PERIOD')]:
+        body += text(x, 294, label, 11, ACCENT, 600, 'letter-spacing="1.2"')
+        body += text(x, 335, f'{count} day' + ('' if count == 1 else 's'), 31, TEXT, 600)
+    body += text(522, 294, 'LAST 28 DAYS', 11, ACCENT, 600, 'letter-spacing="1.2"')
+    for i, (day, level) in enumerate(days[-28:]):
+        color = HIGHLIGHT if level else '#303840'
+        body += f'<rect x="{522+i*16}" y="313" width="11" height="21" rx="3" fill="{color}"><title>{day} {"active" if level else "inactive"}</title></rect>'
+    body += text(38, 374, f'PUBLIC GITHUB DATA / {days[0][0]:%d %b %Y} — {days[-1][0]:%d %b %Y} / EDGE MONTHS MAY BE PARTIAL', 10, MUTED)
+    return panel(body, 398, f'Public GitHub activity. Current streak {current} days. Longest in the displayed period {longest} days.')
 
 
 def fetch(url):

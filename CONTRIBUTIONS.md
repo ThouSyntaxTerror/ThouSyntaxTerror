@@ -2,7 +2,7 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**21 December 2026** · Three merged pull requests, eleven open pull requests and four code reviews.
+**21 December 2026** · Three merged pull requests, eleven open pull requests and six code reviews.
 Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
@@ -14,6 +14,8 @@ Test counts reflect local runs. Each pull request links to its latest CI and rev
 | Machine learning | Sentence Transformers | [PR #4669](https://github.com/huggingface/sentence-transformers/pull/4669) · Keep unlabeled candidates out of evaluation labels | **Merged** |
 | Database reliability | sqlite-utils | [PR #1107](https://github.com/simonw/sqlite-utils/pull/1107) · Recover from failed implicit commits | Open |
 | Async programming | python-chess | [PR #1248](https://github.com/niklasf/python-chess/pull/1248) · Preserve shared analysis results after cancellation | Open |
+| Databases | sqlite-utils | [Review of #1105](https://github.com/simonw/sqlite-utils/pull/1105#pullrequestreview-6443446247) · Reproduced a link to the wrong tag with foreign keys enabled | Review submitted |
+| Retrieval | Sentence Transformers | [Review of #4634](https://github.com/huggingface/sentence-transformers/pull/4634#pullrequestreview-6443471345) · Checked ranking stability across query and corpus chunk sizes | Review submitted |
 | Game engines | python-chess | [PR #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserve per-CPU lines and per-move refutations | Open |
 | AI tooling | Ollama Python | [PR #882](https://github.com/ollama/ollama-python/pull/882) · Empty web search responses | Open |
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
@@ -302,6 +304,19 @@ The new release conflicts with the PR in the decoder and its tests. I tested
 a local resolution that keeps the release's escaped-quote handling alongside
 the integer fix. All **96 introspection tests** passed. I shared the resolution
 with the author and left their branch untouched.
+
+## Code reviews · 21 December
+
+**sqlite-utils #1105.** All 13 existing tests passed. In a separate case, a new tag
+with slug `two` received row ID 2. The relationship silently pointed to an existing
+tag with slug `2`, so SQLite accepted the foreign key. Passing `pk="slug"` linked
+the correct tag. I shared the reproduction and the working comparison.
+
+**Sentence Transformers #4634.** I compared 1,224 top-five rankings against an
+independent sort on CPU. The 17 queries and 53 documents included tied scores
+and shuffled string IDs. Rankings and metrics stayed stable across dense and
+cached sparse inputs, two scoring functions and 18 chunk-size combinations.
+I did not measure peak memory or GPU performance.
 
 ## Attribution and status
 

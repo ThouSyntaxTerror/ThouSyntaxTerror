@@ -54,8 +54,10 @@ Working with real data has taught me to question the output, check the edge case
 ## In numbers
 
 <div align="center">
-  <img width="100%" src="./assets/telemetry.svg" alt="Public GitHub repositories, followers, and yearly contributions" />
+  <img width="100%" src="./assets/telemetry.svg" alt="Public GitHub stats, current and best contribution streaks, and the last 28 days of activity" />
 </div>
+
+<sub>Streaks use GitHub’s public calendar. Today stays open until the day ends. The best streak covers the year shown.</sub>
 
 <br />
 

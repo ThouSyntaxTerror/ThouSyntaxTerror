@@ -6,10 +6,19 @@ from unittest.mock import patch
 from urllib.error import URLError
 from xml.etree import ElementTree as ET
 
-from generate_profile import fetch, main, parse_calendar, render_mission, render_stats
+from generate_profile import fetch, main, parse_calendar, render_mission, render_stats, streaks
 
 
 class ProfileChecks(unittest.TestCase):
+    def test_streaks(self):
+        def run(levels):
+            return streaks([(date(2026, 1, i), v) for i, v in enumerate(levels, 1)])
+        self.assertEqual(run([0, 0]), (0, 0))
+        self.assertEqual(run([1, 4, 0]), (2, 2))
+        self.assertEqual(run([1, 4, 0, 0]), (0, 2))
+        self.assertEqual(run([2, 1, 0, 3]), (1, 2))
+        self.assertEqual(streaks([(date(2026, 1, 1), 1), (date(2026, 1, 3), 1)]), (1, 1))
+
     def test_monthly_chart_counts_active_days_not_intensity(self):
         svg = render_stats({'public_repos': 13, 'followers': 3}, [(date(2026, 1, 31), 4), (date(2026, 2, 1), 0), (date(2026, 2, 2), 2)], 6)
         root = ET.fromstring(svg)

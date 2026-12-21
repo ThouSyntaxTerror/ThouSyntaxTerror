@@ -2,7 +2,7 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**21 December 2026** · Two merged pull requests, ten open pull requests and four code reviews.
+**21 December 2026** · Three merged pull requests, eleven open pull requests and four code reviews.
 Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
@@ -11,7 +11,9 @@ Test counts reflect local runs. Each pull request links to its latest CI and rev
 | --- | --- | --- | --- |
 | Machine learning | Sentence Transformers | [PR #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Float16 clustering at the cosine threshold | **Merged** |
 | Game engines | python-chess | [PR #1246](https://github.com/niklasf/python-chess/pull/1246) · Single-CPU UCI analysis | **Merged** |
-| Machine learning | Sentence Transformers | [PR #4669](https://github.com/huggingface/sentence-transformers/pull/4669) · Keep unlabeled candidates out of evaluation labels | Open |
+| Machine learning | Sentence Transformers | [PR #4669](https://github.com/huggingface/sentence-transformers/pull/4669) · Keep unlabeled candidates out of evaluation labels | **Merged** |
+| Database reliability | sqlite-utils | [PR #1107](https://github.com/simonw/sqlite-utils/pull/1107) · Recover from failed implicit commits | Open |
+| Async programming | python-chess | [PR #1248](https://github.com/niklasf/python-chess/pull/1248) · Preserve shared analysis results after cancellation | Open |
 | Game engines | python-chess | [PR #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserve per-CPU lines and per-move refutations | Open |
 | AI tooling | Ollama Python | [PR #882](https://github.com/ollama/ollama-python/pull/882) · Empty web search responses | Open |
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
@@ -52,6 +54,9 @@ members scoring below 0.75 against their center fell from **13 to 0** in that ru
 lookups that silently stored missing labels. Scoring all pairs of 400 sentences
 grew the label map from 2 entries to 159,600. With the patch it stayed at 2,
 with identical average precision. All 18 evaluator tests passed on CPU.
+
+[Tom Aarsen reproduced the growth and verified the scores](https://github.com/huggingface/sentence-transformers/pull/4669#issuecomment-7916650702).
+The [fix merged on 21 December](https://github.com/huggingface/sentence-transformers/commit/c32f5166677c998a768de33d9635fb45254c5b75).
 
 ### Ollama Python · Web searches with no matches
 
@@ -108,6 +113,15 @@ preserves the first move and assigns the line to CPU 1. The regression covers
 both moves and the trailing depth. The engine suite had **29 passes and 11 skips**.
 
 [Merged on 20 December](https://github.com/niklasf/python-chess/pull/1246).
+
+### Cancelling a wait during analysis
+
+Cancelling one task waiting for an engine result also cancelled the shared
+future. [PR #1248](https://github.com/niklasf/python-chess/pull/1248) uses
+`asyncio.shield` so the other callers can still receive the move or engine error.
+The regression covers concurrent and later callers. A separate mock engine
+test exercised 100 cancellation cycles, alternating normal stops and connection
+loss. The suite had 331 passes and 25 skips.
 
 ### Multiple analysis messages
 
@@ -213,6 +227,19 @@ The work is relevant to application security and developer security tooling.
 requests were used. This is a compatibility review, not a vulnerability finding,
 penetration test, CVE, or bug-bounty result. The full suite was not run. No author
 response or accepted change is claimed.
+
+## Database reliability · Failed implicit commits
+
+[Issue #1106](https://github.com/simonw/sqlite-utils/issues/1106) reproduces a
+failed commit that left a pending write on the connection. Later writes joined
+that transaction and could be lost on close. [PR #1107](https://github.com/simonw/sqlite-utils/pull/1107)
+extends the rollback guard to automatic commits while preserving caller-owned
+transactions.
+
+Both new regressions failed on the original code. They cover a deferred foreign
+key and a second connection holding a read lock. In 100 lock-contention cycles,
+the reader saw every subsequent successful write and no failed rows. The full
+suite had 1,884 passes, 23 skips and 32 warnings.
 
 ## Python / databases: blob-default decoding
 

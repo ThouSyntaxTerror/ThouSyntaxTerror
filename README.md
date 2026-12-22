@@ -45,6 +45,8 @@ Working with real data has taught me to question the output, check the edge case
 
 - [Hugging Face Sentence Transformers #4646](https://github.com/huggingface/sentence-transformers/pull/4646) · Fixed a float16 rounding error in clustering. In [Tom Aarsen's test on 50,000 Quora questions](https://github.com/huggingface/sentence-transformers/pull/4646#issuecomment-7915240242), cluster members below the 0.75 similarity cutoff dropped from **13 to 0**.
 - [Hugging Face Sentence Transformers #4669](https://github.com/huggingface/sentence-transformers/pull/4669) · Stopped paraphrase evaluation from storing unlabeled pairs. In a 400-sentence test, the evaluator retained **2 label entries instead of 159,600** with the same average precision.
+- [python-chess #1248](https://github.com/niklasf/python-chess/pull/1248) · Kept a shared engine result available when one of several callers cancels its wait.
+- [python-chess #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserved each CPU’s analysis line and each move’s refutation across separate engine messages.
 - [python-chess #1246](https://github.com/niklasf/python-chess/pull/1246) · Fixed the UCI parser so single-CPU engines can omit the CPU number without losing the first move of an analysis line.
 
 [Technical notes, code reviews and test results →](CONTRIBUTIONS.md)

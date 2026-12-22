@@ -2,7 +2,7 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**21 December 2026** · Three merged pull requests, eleven open pull requests and six code reviews.
+**22 December 2026** · Five merged pull requests, nine open pull requests and six code reviews.
 Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
@@ -13,10 +13,10 @@ Test counts reflect local runs. Each pull request links to its latest CI and rev
 | Game engines | python-chess | [PR #1246](https://github.com/niklasf/python-chess/pull/1246) · Single-CPU UCI analysis | **Merged** |
 | Machine learning | Sentence Transformers | [PR #4669](https://github.com/huggingface/sentence-transformers/pull/4669) · Keep unlabeled candidates out of evaluation labels | **Merged** |
 | Database reliability | sqlite-utils | [PR #1107](https://github.com/simonw/sqlite-utils/pull/1107) · Recover from failed implicit commits | Open |
-| Async programming | python-chess | [PR #1248](https://github.com/niklasf/python-chess/pull/1248) · Preserve shared analysis results after cancellation | Open |
+| Async programming | python-chess | [PR #1248](https://github.com/niklasf/python-chess/pull/1248) · Preserve shared analysis results after cancellation | **Merged** |
 | Databases | sqlite-utils | [Review of #1105](https://github.com/simonw/sqlite-utils/pull/1105#pullrequestreview-6443446247) · Reproduced a link to the wrong tag with foreign keys enabled | Review submitted |
 | Retrieval | Sentence Transformers | [Review of #4634](https://github.com/huggingface/sentence-transformers/pull/4634#pullrequestreview-6443471345) · Checked ranking stability across query and corpus chunk sizes | Review submitted |
-| Game engines | python-chess | [PR #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserve per-CPU lines and per-move refutations | Open |
+| Game engines | python-chess | [PR #1247](https://github.com/niklasf/python-chess/pull/1247) · Preserve per-CPU lines and per-move refutations | **Merged** |
 | AI tooling | Ollama Python | [PR #882](https://github.com/ollama/ollama-python/pull/882) · Empty web search responses | Open |
 | Retrieval | BM25S | [PR #253](https://github.com/xhluca/bm25s/pull/253) · Repeated cutoffs in BEIR evaluation | Open |
 | Retrieval | BM25S | [PR #256](https://github.com/xhluca/bm25s/pull/256) · Compact storage for non-contiguous tokenizer IDs | Open |
@@ -105,6 +105,9 @@ NumPy and Numba passed 28,428 checks against a full sort, covering every array
 of length 1 through 6 over {-1, 0, 1} and every valid k. A separate check found
 that a tokenized query switched from document 1 to document 0 after a JSON
 round trip. I shared a reproduction and linked the related persistence fix.
+On 22 December, the author reported removing ID handling from the
+[revised patch](https://github.com/xhluca/bm25s/pull/252/commits/1705cd28ca2c30539bdaffd95c32c07e5486b93c)
+to keep the change focused on top-k selection.
 
 ## Chess engine integration
 

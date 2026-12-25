@@ -2,7 +2,7 @@
 
 Atharv More · [ThouSyntaxTerror](https://github.com/ThouSyntaxTerror)
 
-**23 December 2026** · Five merged pull requests, nine open pull requests and seven code reviews.
+**25 December 2026** · Seven merged pull requests, seven open pull requests and seven code reviews.
 Test counts reflect local runs. Each pull request links to its latest CI and review status.
 
 ## Contribution record
@@ -24,9 +24,9 @@ Test counts reflect local runs. Each pull request links to its latest CI and rev
 | Retrieval | BM25S | [PR #256](https://github.com/xhluca/bm25s/pull/256) · Compact storage for non-contiguous tokenizer IDs | Open |
 | Retrieval | BM25S | [Review of #252](https://github.com/xhluca/bm25s/pull/252#pullrequestreview-6442696911) · Checked top-k ties and reproduced a ranking change after reload | Review submitted |
 | Application security | Yelp detect-secrets | [PR #1029](https://github.com/Yelp/detect-secrets/pull/1029) · Precision for plugins with zero false positives | Open |
-| Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | Open |
+| Developer tools | rattle-doctor | [PR #2](https://github.com/Zdgsd/rattle-doctor/pull/2) · AnTT primer paths | **Merged** |
 | Application security | Yelp detect-secrets | [PR #1030](https://github.com/Yelp/detect-secrets/pull/1030) · Audit counts for unknown types | Open |
-| Developer tools | rattle-doctor | [PR #3](https://github.com/Zdgsd/rattle-doctor/pull/3) · Windows ARM64 diagnostics | Open |
+| Developer tools | rattle-doctor | [PR #3](https://github.com/Zdgsd/rattle-doctor/pull/3) · Windows ARM64 diagnostics | **Merged** |
 | Python / databases | [sqlite-utils](https://github.com/simonw/sqlite-utils) | [Issue #1057](https://github.com/simonw/sqlite-utils/issues/1057) and [PR #1058](https://github.com/simonw/sqlite-utils/pull/1058): lowercase blob-default decoding with regression tests | PR open; not merged |
 | AI / ML | [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | [Review of #4561](https://github.com/huggingface/sentence-transformers/pull/4561#pullrequestreview-6320865674) · Reproduced route-dependent embedding dimensions in an empty-batch fix | PR closed without merge |
 | Application security | [detect-secrets](https://github.com/Yelp/detect-secrets) | [Review of #859](https://github.com/Yelp/detect-secrets/pull/859#pullrequestreview-6320865501): verified a cross-plugin change to credential extraction and baseline hashes | Review submitted |
